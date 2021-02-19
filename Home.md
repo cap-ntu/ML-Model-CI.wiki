@@ -1,6 +1,7 @@
 Welcome to the ML-Model-CI wiki!
 
-* [API document](https://github.com/cap-ntu/ML-Model-CI/wiki/API)
+* [CLI document](https://github.com/cap-ntu/ML-Model-CI/wiki/CLI)
+* [API document]()
 * [Tutorial]()
   * [Quickstart]()
   * [Publish]()
