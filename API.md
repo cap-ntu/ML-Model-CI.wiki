@@ -1,15 +1,15 @@
-# modelci service
+## modelci service
 
-## `modelci service init`
+### `modelci service init`
 
-## `modelci service stop`
+### `modelci service stop`
 
-## `modelci service clean`
+### `modelci service clean`
 
 ***
 
-# modelci modelhub
+## modelci modelhub
 
-## `modelci modelhub publish`
+### `modelci modelhub publish`
 
-## `modelci modelhub list`
+### `modelci modelhub list`
