@@ -34,5 +34,5 @@ show a table that lists all models published in mlmodelci
 download a model weight file from an url
 
 ### `modelci modelhub export`
-**For quickly download a model to our system. Not officially supported API**
+**For quickly download a model from Pytorch/Tensorflow Hub to our system. Not officially supported API**
 
