@@ -2,7 +2,9 @@
 
 ## `modelci service init`
 
-## `modelci service 
+## `modelci service stop`
+
+## `modelci service clean`
 
 ***
 
