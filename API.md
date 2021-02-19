@@ -1,9 +1,10 @@
-MLModelCI is an easy-to-use toolkit to build high-performing ML product from newly trained research models.
+MLModelCI is an easy-to-use toolkit to build high-performing ML products from newly trained research models.
 
 APIs described in this are classified by different levels
 
 * [modelci service](#modelci-service)
 * [modelci modelhub](#modelci-modelhub)
+* [modelci modelps](#modelci-modelps)
 
 
 ***
@@ -16,6 +17,8 @@ APIs described in this are classified by different levels
 ### `modelci service stop`
 
 ### `modelci service clean`
+
+- [ ] `modelci service monitor` 
 
 ***
 
@@ -36,3 +39,23 @@ download a model weight file from an url
 ### `modelci modelhub export`
 **For quickly download a model from Pytorch/Tensorflow Hub to our system. Not officially supported API**
 
+### `modelci modelhub detail`
+detail a single model's information
+
+- [ ] `modelci modelhub update`
+- [ ] `modelci modelhub delete`
+
+- [ ] `modelci modelhub convert`
+- [ ] `modelci modelhub profile`
+- [ ] `modelci modelhub dispatch`
+
+## `modelci modelps`
+
+- [ ] `modelci modelps visulize`
+pop up a webpage to display a model's structure
+
+- [ ] `modelci modelps edit`
+pop up a webpage to guide users edit a model step by step
+
+- [ ] `modelci modelps tune`
+fine-tune a model on a specific dataset
