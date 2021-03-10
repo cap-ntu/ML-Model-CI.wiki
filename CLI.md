@@ -26,11 +26,75 @@ APIs described in this are classified by different levels
 
 * `modelci modelhub publish`
 
-publish a model to our system
+```
+Publish a model to the ModelCI. You can choose either use a YAML file (using the -f option), or input all parameters using other options/arguments.
 
-* `modelci modelhub list`
+Arguments:                                                                                                                                                                                                                             
+  [FILE_OR_DIR]  Model weight files 
 
-show a table that lists all models published in mlmodelci
+Options:                                                                                                                                                                                                                               
+  -n, --name TEXT                 Architecture                                                                                                                                                                                         
+  -fw, --framework [TensorFlow|PyTorch]                                                                                                                                                                                                
+                                  Framework                                                                                                                                                                                            
+  -e, --engine [NONE|TFS|TORCHSCRIPT|ONNX|TRT|TVM|CUSTOMIZED|PYTORCH]                                                                                                                                                                  
+                                  Engine                                                                                                                                                                                               
+  -v, --version INTEGER RANGE     Version number                                                                                                                                                                                       
+  -t, --task [Image_Classification|Object_Detection|Segmentation]                                                                                                                                                                      
+                                  Task                                                                                                                                                                                                 
+  -d, --dataset TEXT              Dataset name                                                                                                                                                                                         
+  --metric DICT                   Metrics in the form of mapping JSON string.                                                                                                                                                          
+                                  The map type is                                                                                                                                                                                      
+                                  `Dict[types.models.mlmodel.Metric, float]`.                                                                                                                                                          
+                                  An example is '{"acc": 0.76}.'  [default:                                                                                                                                                            
+                                  {}]                                                                                                                                                                                                  
+                                                                                                                                                                                                                                       
+  -i, --input PYDANTIC MODEL JSON                                                                                                                                                                                                      
+                                  List of shape definitions for input tensors.                                                                                                                                                         
+                                  An example of one shape definition is                                                                                                                                                                
+                                  '{"name": "input", "shape": [-1, 3, 224,                                                                                                                                                             
+                                  224], "dtype": "TYPE_FP32", "format":                                                                                                                                                                
+                                  "FORMAT_NCHW"}'  [default: ]                                                                                                                                                                         
+                                                                                                                                                                                                                                       
+  -o, --output PYDANTIC MODEL JSON                                                                                                                                                                                                     
+                                  List of shape definitions for output                                                                                                                                                                 
+                                  tensors. An example of one shape definition                                                                                                                                                          
+                                  is '{"name": "output", "shape": [-1, 1000],                                                                                                                                                          
+                                  "dtype": "TYPE_FP32"}'  [default: ]                                                                                                                                                                  
+                                                                                                                                                                                                                                       
+  -c, --convert                   Convert the model to other possible format.                                                                                                                                                          
+                                  [default: True]
+
+  -p, --profile                   Profile the published model(s).  [default:                                                                                                                                                           
+                                  False]                                                                                                                                                                                               
+                                                                                                                                                                                                                                       
+  -f, --yaml-file PATH            Path to configuration YAML file. You should                                                                                                                                                          
+                                  either set the `yaml_file` field or fields                                                                                                                                                           
+                                  (`FILE_OR_DIR`, `--name`, `--framework`,                                                                                                                                                             
+                                  `--engine`, `--version`, `--task`,                                                                                                                                                                   
+                                  `--dataset`,`--metric`, `--input`,                                                                                                                                                                   
+                                  `--output`).                                                                                                                                                                                         
+                                                                                                                                                                                                                                       
+  --help                          Show this message and exit.
+```
+
+* `modelci modelhub ls`
+
+```
+Show a table that lists all models published in MLModelCI.
+
+Options:                                                                                                                                                                                                                               
+  -n, --name TEXT                 Model architecture name                                                                                                                                                                              
+  -fw, --framework [TensorFlow|PyTorch]                                                                                                                                                                                                
+                                  Framework                                                                                                                                                                                            
+  -e, --engine [NONE|TFS|TORCHSCRIPT|ONNX|TRT|TVM|CUSTOMIZED|PYTORCH]                                                                                                                                                                  
+                                  Serving engine                                                                                                                                                                                       
+  -v, --version INTEGER           Version                                                                                                                                                                                              
+  -a, --all                       Display queried models. otherwise, only                                                                                                                                                              
+                                  partial result will be shown.  [default:                                                                                                                                                             
+                                  False]                                                                                                                                                                                               
+                                                                                                                                                                                                                                       
+  --help                          Show this message and exit.
+```
 
 * `modelci modelhub get`
 
@@ -42,7 +106,15 @@ download a model weight file from an url
 
 * `modelci modelhub detail`
 
-detail a single model's information
+```
+Show a single model in detail.
+
+Arguments:
+  MODEL_ID  Model ID  [required]
+
+Options:
+  --help  Show this message and exit.
+```
 
 - [ ] `modelci modelhub update`
 - [ ] `modelci modelhub delete`
