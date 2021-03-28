@@ -116,8 +116,58 @@ Options:
   --help  Show this message and exit.
 ```
 
-- [ ] `modelci modelhub update`
-- [ ] `modelci modelhub delete`
+* `modelci modelhub update`
+
+```
+Update a single model info
+
+Arguments:
+  MODEL_ID  Model ID  [required]
+
+Options:
+  -n, --name TEXT                 Architecture
+  -fw, --framework [TensorFlow|PyTorch]
+                                  Framework
+  -e, --engine [NONE|TFS|TORCHSCRIPT|ONNX|TRT|TVM|CUSTOMIZED|PYTORCH]
+                                  Engine
+  -v, --version INTEGER RANGE     Version number
+  -t, --task [Image_Classification|Object_Detection|Segmentation]
+                                  Task
+  -d, --dataset TEXT              Dataset name
+  --metric DICT                   Metrics in the form of mapping JSON string.
+                                  The map type is
+                                  `Dict[types.models.mlmodel.Metric, float]`.
+                                  An example is '{"acc": 0.76}.'
+
+  -i, --input PYDANTIC MODEL JSON
+                                  List of shape definitions for input tensors.
+                                  An example of one shape definition is
+                                  '{"name": "input", "shape": [-1, 3, 224,
+                                  224], "dtype": "TYPE_FP32", "format":
+                                  "FORMAT_NCHW"}'  [default: ]
+
+  -o, --output PYDANTIC MODEL JSON
+                                  List of shape definitions for output
+                                  tensors. An example of one shape definition
+                                  is '{"name": "output", "shape": [-1, 1000],
+                                  "dtype": "TYPE_FP32"}'  [default: ]
+
+  --help                          Show this message and exit.
+```
+
+
+* `modelci modelhub delete`
+
+```
+Delete a single model by its id
+
+Arguments:
+  MODEL_ID  Model ID  [required]
+
+Options:
+  --help  Show this message and exit.
+
+```
 
 - [ ] `modelci modelhub convert`
 - [ ] `modelci modelhub profile`
