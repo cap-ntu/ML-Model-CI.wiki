@@ -169,7 +169,27 @@ Options:
 
 ```
 
-- [ ] `modelci modelhub convert`
+- `modelci modelhub convert`
+```
+convert a single model to all possible alternatives by its id or yaml file.
+
+Arguments:
+  You should use one and only option from -i and -f as an argument to 
+  assign the model to be converted.
+  
+Options:
+  -i, --id          model id in the modelhub
+  -f, --yaml-file   Path to configuration YAML file. You should                                                                                                                                                          
+                    either set the `yaml_file` field or fields                                                                                                                                                           
+                    (`FILE_OR_DIR`, `--name`, `--framework`,                                                                                                                                                             
+                    `--engine`, `--version`, `--task`,                                                                                                                                                                   
+                    `--dataset`,`--metric`, `--input`,                                                                                                                                                                   
+                    `--output`).  
+  -r, --register    whether to register the converted models to modelhub,
+                    default false
+  --help  Show this message and exit.
+```
+
 - [ ] `modelci modelhub profile`
 - [ ] `modelci modelhub dispatch`
 
